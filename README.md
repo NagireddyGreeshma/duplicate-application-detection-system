@@ -48,7 +48,7 @@ duplicate-application-detection-system/
 2. Create a PostgreSQL database named `duplicate_app_db`.
 3. Configure your database URL, username, and password in `application.properties`.
 4. Run the Spring Boot main application class.
-5. Open `http://localhost:8182` in your browser.
+5. Open `http://localhost:port number(eg:8080)` in your browser.
 
 ## Future Enhancements
 - User authentication and authorization
