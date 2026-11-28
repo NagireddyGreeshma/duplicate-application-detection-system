@@ -7,9 +7,15 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "duplicate_checks")
+@Setter
+@Getter
+@AllArgsConstructor
 public class DuplicateCheck {
 
     @Id
@@ -27,54 +33,4 @@ public class DuplicateCheck {
 
     public DuplicateCheck() {
     }
-
- // Constructor for exact email/phone duplicates
- // Constructor for name similarity duplicates
-    public DuplicateCheck(
-            Long existingApplicationId,
-            String submittedName,
-            String submittedEmail,
-            String submittedPhone,
-            String matchReason,
-            Double similarityScore) {
-
-        this.existingApplicationId = existingApplicationId;
-        this.submittedName = submittedName;
-        this.submittedEmail = submittedEmail;
-        this.submittedPhone = submittedPhone;
-        this.matchReason = matchReason;
-        this.similarityScore = similarityScore;
-        this.detectedAt = LocalDateTime.now();
-    }
-    public Long getId() {
-        return id;
-    }
-
-    public Long getExistingApplicationId() {
-        return existingApplicationId;
-    }
-
-    public String getSubmittedName() {
-        return submittedName;
-    }
-
-    public String getSubmittedEmail() {
-        return submittedEmail;
-    }
-
-    public String getSubmittedPhone() {
-        return submittedPhone;
-    }
-
-    public String getMatchReason() {
-        return matchReason;
-    }
-    public Double getSimilarityScore() {
-        return similarityScore;
-    }
-
-    public LocalDateTime getDetectedAt() {
-        return detectedAt;
-    }
-
 }
